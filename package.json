@@ -1,0 +1,22 @@
+{
+  "name": "x402-launch-kit",
+  "version": "1.0.0",
+  "description": "Live x402 & Remote MCP Readiness Grader, Bazaar Schema Validator, Programmatic Launch Guides & Production Boilerplate Kit.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "x402",
+    "mcp",
+    "model-context-protocol",
+    "x402scan",
+    "bazaar",
+    "base-usdc",
+    "ai-agent-payments",
+    "monetization"
+  ],
+  "license": "MIT"
+}

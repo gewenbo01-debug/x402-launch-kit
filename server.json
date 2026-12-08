@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/x402-launch-kit",
+  "title": "x402 LaunchKit — MCP & x402 Readiness Grader & Validator",
+  "description": "Live 10-point x402, Bazaar schema, and Streamable HTTP MCP readiness auditor & grader.",
+  "version": "1.0.0",
+  "websiteUrl": "https://x402-launch-kit.vercel.app",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/x402-launch-kit",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/gewenbo01-debug/x402-launch-kit/main/public/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-launch-kit.vercel.app/mcp"
+    }
+  ]
+}
