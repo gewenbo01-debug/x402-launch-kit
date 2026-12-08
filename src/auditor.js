@@ -16,7 +16,7 @@ async function safeFetch(url, options = {}) {
       redirect: "follow",
       signal: controller.signal,
       headers: {
-        "User-Agent": "x402-LaunchKit-Auditor/1.0 (+https://x402-launch-kit.vercel.app)",
+        "User-Agent": "x402-LaunchKit-Auditor/1.0 (+https://x402-launch-kit-omega.vercel.app)",
         ...(options.headers || {}),
       },
     });
