@@ -2,6 +2,9 @@
  * HTTP Router for x402 LaunchKit (Vercel Serverless + Node HTTP).
  */
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { LAUNCH_GUIDES, runDeepAudit, runFastCheck } from "./auditor.js";
 import { DEFAULT_PUBLIC_ORIGIN, PRICING, SERVICE_ID, SERVICE_VERSION } from "./config.js";
 import { buildLlmsTxt, buildOpenApiSpec, buildRobotsTxt, buildSitemapXml, buildX402Catalog } from "./discovery.js";
@@ -17,6 +20,8 @@ const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" 
   <path d="M64 82H92" stroke="#34D399" stroke-width="8" stroke-linecap="round"/>
   <circle cx="88" cy="44" r="10" fill="#34D399"/>
 </svg>`;
+
+const OG_IMAGE_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/og.png");
 
 function getBaseUrl(req) {
   const host = req.headers["x-forwarded-host"] || req.headers.host;
@@ -76,6 +81,11 @@ export async function handleNodeRequest(req, res) {
 
   if (path === "/icon.svg" && method === "GET") {
     return sendText(res, 200, ICON_SVG, "image/svg+xml; charset=utf-8", isHead);
+  }
+
+  if (path === "/og.png" && method === "GET" && fs.existsSync(OG_IMAGE_PATH)) {
+    res.writeHead(200, { "Content-Type": "image/png", "Access-Control-Allow-Origin": "*" });
+    return res.end(isHead ? undefined : fs.readFileSync(OG_IMAGE_PATH));
   }
 
   if (path === "/.well-known/x402.json" || path === "/.well-known/x402") {

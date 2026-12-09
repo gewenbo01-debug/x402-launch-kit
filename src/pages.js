@@ -39,7 +39,11 @@ export function renderHomePage(baseUrl) {
   <meta property="og:url" content="${escapeHtml(baseUrl)}/" />
   <meta property="og:site_name" content="Psyverse" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://x402-kit.psyverse.fun/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://x402-kit.psyverse.fun/og.png" />
   <meta name="theme-color" content="#070b14" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
