@@ -145,16 +145,16 @@ export function buildLlmsTxt(baseUrl) {
 
 ## Live Endpoints
 - Interactive Auditor & Kit Storefront: ${baseUrl}/
-- Free Quick Check: ${baseUrl}/api/audit-fast?url=https://chainpulse-x402.vercel.app
+- Free Quick Check: ${baseUrl}/api/audit-fast?url=https://chainpulse.psyverse.fun
 - Paid Deep 10-Point Audit ($0.01 Base USDC via x402): ${baseUrl}/api/audit-deep
 - Remote MCP Endpoint (Streamable HTTP): ${baseUrl}/mcp
 - On-Chain $29 LaunchKit ZIP Verifier: POST ${baseUrl}/api/verify-tx
 - Direct Payment Portal ($29 / ¥199): ${PAYMENT_PORTAL} | ${PAYPAL_ME}
 
 ## Reference Live x402 + MCP Services
-- ChainPulse x402 (EVM Security Intel): https://chainpulse-x402.vercel.app
-- AgentRead x402 (URL-to-Markdown & DNS/TLS Probe): https://agentread-x402.vercel.app
-- PayRail Radar (SaaS Payment Rail Calculator): https://payrail-radar.vercel.app
+- ChainPulse x402 (EVM Security Intel): https://chainpulse.psyverse.fun
+- AgentRead x402 (URL-to-Markdown & DNS/TLS Probe): https://agentread.psyverse.fun
+- PayRail Radar (SaaS Payment Rail Calculator): https://payrail.psyverse.fun
 
 ## Launch Guides
 ${guideLinks}

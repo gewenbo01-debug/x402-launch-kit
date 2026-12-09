@@ -32,12 +32,22 @@ export function renderHomePage(baseUrl) {
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>${SERVICE_NAME} — Fix Broken 402 &amp; MCP Discovery Headers (100/100 Grader + $29 Kit)</title>
   <meta name="description" content="Audit any public x402 API or Remote MCP server in seconds. Validate 402-first headers, Bazaar schemas, /llms.txt, and MCP initialize handshakes." />
+  <meta name="author" content="Gewenbo" />
+  <link rel="canonical" href="${escapeHtml(baseUrl)}/" />
+  <meta property="og:title" content="x402 LaunchKit — 100/100 x402 &amp; MCP Readiness Grader" />
+  <meta property="og:description" content="Audit any public x402 API or Remote MCP server in seconds." />
+  <meta property="og:url" content="${escapeHtml(baseUrl)}/" />
+  <meta property="og:site_name" content="Psyverse" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070b14" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
   <style>
     :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --cyan:#22d3ee; --green:#34d399; --amber:#fbbf24; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 20px 72px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 52px 20px 72px; }
     .pill { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(34,211,238,0.12); color:var(--cyan); font-size:12px; font-weight:600; border:1px solid rgba(34,211,238,0.3); }
     h1 { font-size: clamp(28px, 4vw, 44px); margin: 14px 0 10px; letter-spacing: -0.02em; }
     .sub { color: var(--muted); max-width: 720px; margin-bottom: 28px; }
@@ -72,14 +82,14 @@ export function renderHomePage(baseUrl) {
   <div class="box">
     <h2 style="margin-top:0">1. Live Free Readiness Grader</h2>
     <div class="row">
-      <input id="auditUrl" type="text" value="https://chainpulse-x402.vercel.app" placeholder="https://your-service.vercel.app" />
+      <input id="auditUrl" type="text" value="https://chainpulse.psyverse.fun" placeholder="https://your-service.psyverse.fun" />
       <button onclick="runFastAudit()">Run Live Check</button>
     </div>
     <div class="presets">
       <span>Reference 100/100 live endpoints:</span>
-      <span class="preset" onclick="setPreset('https://chainpulse-x402.vercel.app')">ChainPulse x402</span>
-      <span class="preset" onclick="setPreset('https://agentread-x402.vercel.app')">AgentRead x402</span>
-      <span class="preset" onclick="setPreset('https://payrail-radar.vercel.app')">PayRail Radar</span>
+      <span class="preset" onclick="setPreset('https://chainpulse.psyverse.fun')">ChainPulse x402</span>
+      <span class="preset" onclick="setPreset('https://agentread.psyverse.fun')">AgentRead x402</span>
+      <span class="preset" onclick="setPreset('https://payrail.psyverse.fun')">PayRail Radar</span>
     </div>
     <div id="auditResult" style="margin-top:18px; display:none;"></div>
   </div>
@@ -207,10 +217,12 @@ export function renderGuidePage(slug, baseUrl) {
   <title>${escapeHtml(g.title)} | ${SERVICE_NAME}</title>
   <meta name="description" content="${escapeHtml(g.summary)}" />
   <link rel="canonical" href="${escapeHtml(baseUrl)}/guides/${escapeHtml(slug)}" />
+  <meta property="og:site_name" content="Psyverse" />
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
   <style>
     body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:#070b14; color:#e2e8f0; line-height:1.7; }
-    .wrap { max-width:800px; margin:0 auto; padding:40px 20px; }
+    .wrap { max-width:800px; margin:0 auto; padding:52px 20px; }
     a { color:#22d3ee; }
     .card { background:#0f172a; border:1px solid #1e293b; border-radius:14px; padding:22px; margin:20px 0; }
     li { margin-bottom:10px; }
