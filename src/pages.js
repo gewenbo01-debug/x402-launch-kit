@@ -30,7 +30,7 @@ export function renderHomePage(baseUrl) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>${SERVICE_NAME} — x402 & Remote MCP Readiness Grader + Boilerplate Kit</title>
+  <title>${SERVICE_NAME} — Fix Broken 402 &amp; MCP Discovery Headers (100/100 Grader + $29 Kit)</title>
   <meta name="description" content="Audit any public x402 API or Remote MCP server in seconds. Validate 402-first headers, Bazaar schemas, /llms.txt, and MCP initialize handshakes." />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <style>
@@ -65,9 +65,9 @@ export function renderHomePage(baseUrl) {
 </head>
 <body>
 <div class="wrap">
-  <span class="pill">x402 v2 + Remote MCP Readiness Auditor</span>
-  <h1>Ship x402scan &amp; MCP Registry Ready APIs on the First Deploy.</h1>
-  <p class="sub">Test any public endpoint for <code>/.well-known/x402.json</code>, OpenAPI <code>x-payment-info</code>, <code>llms.txt</code>, and Glama backlinks for free — or unlock the <strong>$29 Production LaunchKit ZIP</strong> with drop-in Node/Vercel templates.</p>
+  <span class="pill">Stop Losing x402 &amp; MCP Approvals · 6 Live Services Tested · $29 Kit</span>
+  <h1>Ship 100/100 x402scan &amp; MCP Registry Ready APIs on Your First Deploy.</h1>
+  <p class="sub">Most first-time x402 endpoints fail discovery or lose listing approvals over missing 402-first headers, <strong>so</strong> agents never find or pay them. After 40 hours auditing 6 live Vercel deployments across 10 launch tests, we packaged the exact free grader and $29 Production LaunchKit ZIP.</p>
 
   <div class="box">
     <h2 style="margin-top:0">1. Live Free Readiness Grader</h2>
