@@ -25,7 +25,7 @@ function getBaseUrl(req) {
   return `${proto}://${host}`;
 }
 
-function sendJson(res, status, data, extraHeaders = {}) {
+function sendJson(res, status, data, extraHeaders = {}, isHead = false) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Origin": "*",
@@ -33,15 +33,15 @@ function sendJson(res, status, data, extraHeaders = {}) {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     ...extraHeaders,
   });
-  res.end(JSON.stringify(data, null, 2));
+  res.end(isHead ? undefined : JSON.stringify(data, null, 2));
 }
 
-function sendText(res, status, body, contentType = "text/plain; charset=utf-8") {
+function sendText(res, status, body, contentType = "text/plain; charset=utf-8", isHead = false) {
   res.writeHead(status, {
     "Content-Type": contentType,
     "Access-Control-Allow-Origin": "*",
   });
-  res.end(body);
+  res.end(isHead ? undefined : body);
 }
 
 async function readJsonBody(req) {
@@ -54,8 +54,8 @@ async function readJsonBody(req) {
 }
 
 export async function handleNodeRequest(req, res) {
-  const method = String(req.method || "GET").toUpperCase();
-  if (method === "OPTIONS") {
+  const rawMethod = String(req.method || "GET").toUpperCase();
+  if (rawMethod === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "Content-Type, PAYMENT-SIGNATURE, X-PAYMENT",
@@ -63,49 +63,51 @@ export async function handleNodeRequest(req, res) {
     });
     return res.end();
   }
+  const isHead = rawMethod === "HEAD";
+  const method = isHead ? "GET" : rawMethod;
 
   const baseUrl = getBaseUrl(req);
   const reqUrl = new URL(req.url || "/", baseUrl);
   const path = reqUrl.pathname;
 
-  if (path === "/api/health") {
-    return sendJson(res, 200, { ok: true, service: SERVICE_ID, version: SERVICE_VERSION, timestamp: new Date().toISOString() });
+  if (path === "/api/health" && method === "GET") {
+    return sendJson(res, 200, { ok: true, service: SERVICE_ID, version: SERVICE_VERSION, timestamp: new Date().toISOString() }, {}, isHead);
   }
 
-  if (path === "/icon.svg") {
-    return sendText(res, 200, ICON_SVG, "image/svg+xml; charset=utf-8");
+  if (path === "/icon.svg" && method === "GET") {
+    return sendText(res, 200, ICON_SVG, "image/svg+xml; charset=utf-8", isHead);
   }
 
   if (path === "/.well-known/x402.json" || path === "/.well-known/x402") {
-    return sendJson(res, 200, buildX402Catalog(baseUrl));
+    return sendJson(res, 200, buildX402Catalog(baseUrl), {}, isHead);
   }
 
   if (path === "/openapi.json") {
-    return sendJson(res, 200, buildOpenApiSpec(baseUrl));
+    return sendJson(res, 200, buildOpenApiSpec(baseUrl), {}, isHead);
   }
 
   if (path === "/llms.txt") {
-    return sendText(res, 200, buildLlmsTxt(baseUrl));
+    return sendText(res, 200, buildLlmsTxt(baseUrl), "text/plain; charset=utf-8", isHead);
   }
 
   if (path === "/robots.txt") {
-    return sendText(res, 200, buildRobotsTxt(baseUrl));
+    return sendText(res, 200, buildRobotsTxt(baseUrl), "text/plain; charset=utf-8", isHead);
   }
 
   if (path === "/sitemap.xml") {
-    return sendText(res, 200, buildSitemapXml(baseUrl), "application/xml; charset=utf-8");
+    return sendText(res, 200, buildSitemapXml(baseUrl), "application/xml; charset=utf-8", isHead);
   }
 
   if (path === "/" && method === "GET") {
-    return sendText(res, 200, renderHomePage(baseUrl), "text/html; charset=utf-8");
+    return sendText(res, 200, renderHomePage(baseUrl), "text/html; charset=utf-8", isHead);
   }
 
   if (path.startsWith("/guides/") && method === "GET") {
     const slug = path.replace(/^\/guides\//, "").replace(/\/$/, "");
     if (!LAUNCH_GUIDES[slug]) {
-      return sendJson(res, 404, { error: "Guide not found", available: Object.keys(LAUNCH_GUIDES) });
+      return sendJson(res, 404, { error: "Guide not found", available: Object.keys(LAUNCH_GUIDES) }, {}, isHead);
     }
-    return sendText(res, 200, renderGuidePage(slug, baseUrl), "text/html; charset=utf-8");
+    return sendText(res, 200, renderGuidePage(slug, baseUrl), "text/html; charset=utf-8", isHead);
   }
 
   if (path === "/api/audit-fast" && method === "GET") {
