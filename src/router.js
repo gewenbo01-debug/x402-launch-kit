@@ -35,6 +35,7 @@ function sendJson(res, status, data, extraHeaders = {}, isHead = false) {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Content-Type, PAYMENT-SIGNATURE, X-PAYMENT",
+    "Access-Control-Expose-Headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     ...extraHeaders,
   });
@@ -146,6 +147,11 @@ export async function handleNodeRequest(req, res) {
       return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) });
     }
 
+    const targetUrl = reqUrl.searchParams.get("url");
+    if (!targetUrl) {
+      return sendJson(res, 400, { error: "Missing ?url=https://... query parameter" });
+    }
+
     const settled = await verifyAndSettleX402({
       paymentPayload,
       amountAtomic: PRICING.deepAuditAtomic,
@@ -161,13 +167,19 @@ export async function handleNodeRequest(req, res) {
       return sendJson(res, 402, { ...body402, settlement_error: settled }, { "PAYMENT-REQUIRED": encodeBase64Json(body402) });
     }
 
-    const targetUrl = reqUrl.searchParams.get("url");
-    if (!targetUrl) {
-      return sendJson(res, 400, { error: "Missing ?url=https://... query parameter", x402_settlement: settled.settlement });
-    }
     try {
       const report = await runDeepAudit(targetUrl);
-      return sendJson(res, 200, { ...report, x402_settlement: settled.settlement });
+      const receiptHeader = encodeBase64Json({
+        success: true,
+        payer: settled.settlement?.payer || null,
+        settlement: settled.settlement,
+      });
+      return sendJson(
+        res,
+        200,
+        { ...report, x402_settlement: settled.settlement },
+        { "PAYMENT-RESPONSE": receiptHeader, "X-PAYMENT-RESPONSE": receiptHeader }
+      );
     } catch (err) {
       return sendJson(res, 400, { error: err.message, x402_settlement: settled.settlement });
     }
