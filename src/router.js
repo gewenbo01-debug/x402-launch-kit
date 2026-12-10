@@ -135,7 +135,7 @@ export async function handleNodeRequest(req, res) {
   }
 
   // 402-first compliance: inspect payment header BEFORE checking ?url= parameter
-  if (path === "/api/audit-deep" && method === "GET") {
+  if (path === "/api/audit-deep" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/audit-deep`;
     const paymentPayload = extractPaymentHeader(req.headers);
     if (!paymentPayload) {
@@ -144,10 +144,11 @@ export async function handleNodeRequest(req, res) {
         resourceUrl,
         description: "10-point x402scan + Remote MCP + Glama readiness audit",
       });
-      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) });
+      return sendJson(res, 402, body402, { "PAYMENT-REQUIRED": encodeBase64Json(body402) }, isHead);
     }
 
-    const targetUrl = reqUrl.searchParams.get("url");
+    const bodyParams = rawMethod === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
+    const targetUrl = bodyParams.url || reqUrl.searchParams.get("url");
     if (!targetUrl) {
       return sendJson(res, 400, { error: "Missing ?url=https://... query parameter" });
     }
