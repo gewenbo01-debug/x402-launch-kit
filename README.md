@@ -1,5 +1,7 @@
 # x402 LaunchKit
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-x402-launch-kit-d62d497b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-x402-launch-kit-d62d497b)
+
 Live 10-point **x402 & Remote MCP Readiness Grader**, Bazaar schema validator, programmatic launch guides, and a downloadable **$29 Production LaunchKit ZIP** unlocked via on-chain Base/Polygon/Ethereum USDC receipt verification.
 
 ## Endpoints
